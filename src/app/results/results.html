@@ -1,0 +1,25 @@
+@if (movieService.error(); as errorMessage) {
+  <div class="alert alert-dark border-0 mb-0" role="alert">
+    {{ errorMessage }}
+  </div>
+} @else if (movieService.movies().length > 0) {
+  <div class="row g-3 mt-3">
+    @for (movie of movieService.movies(); track movie.imdbID) {
+      <div class="col-6 col-md-4 col-lg-3">
+        <a [routerLink]="['/details', movie.imdbID]" class="text-decoration-none">
+          <div class="card movie-card h-100">
+            <img [src]="movie.Poster" [alt]="movie.Title" class="card-img-top">
+            <div class="card-body">
+              <h6 class="card-title mb-1">{{ movie.Title }}</h6>
+              <small class="d-block">{{ movie.Year }}</small>
+            </div>
+          </div>
+        </a>
+      </div>
+    }
+  </div>
+} @else if (movieService.movie()) {
+  <app-details></app-details>
+} @else {
+  <p class="text-center text-secondary mb-0">Search for a movie by title or IMDb ID.</p>
+}

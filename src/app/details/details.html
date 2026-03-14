@@ -1,0 +1,21 @@
+<div class="bg-light rounded p-4">
+  @if (movieService.movie(); as movieData) {
+    <div class="row g-4">
+      <div class="col-md-4">
+        <img [src]="movieData.Poster" alt="Movie Poster" class="img-fluid rounded">
+      </div>
+      <div class="col-md-8">
+        <h2>{{ movieData.Title }}</h2>
+        <h3>{{ movieData.Director }}</h3>
+        <h3>{{ movieData.Year }}</h3>
+        <p>{{ movieData.Plot }}</p>
+        <a (click)="movieService.clearMovie()" class="btn btn-dark" routerLink="/">Back to search</a>
+      </div>
+    </div>
+  } @else if (movieService.error(); as errorMessage) {
+    <div>
+      <p>{{ errorMessage }}</p>
+      <a (click)="movieService.clearMovie()" class="btn btn-dark" routerLink="/">Back to search</a>
+    </div>
+  }
+</div>
